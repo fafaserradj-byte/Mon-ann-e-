@@ -2,27 +2,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mon année">
 <link rel="apple-touch-icon" href="icone.png"><title>Mon année</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--fond:#f6f1e6;--carte:#fffcf5;--encre:#46392d;--doux:#857463;--trait:#ded3c0;--jaune:#ecd079}
-*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.45 ui-rounded,-apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px 40px}
-main{max-width:960px;margin:auto}h1{font:600 1.7rem ui-serif,Georgia,serif;margin:14px 0}h2{font-size:1.05rem;margin:22px 0 8px}
-button,input,select{font:inherit;color:inherit;border:1px solid var(--trait);border-radius:10px;background:var(--carte);padding:9px 12px;min-height:42px}
-button.fort{background:var(--jaune);border-color:var(--jaune);font-weight:600}
-nav,.ligne{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.cols{display:grid;gap:0 28px}@media(min-width:760px){.cols{grid-template-columns:3fr 2fr}}
-.bloc{display:flex;gap:10px;align-items:center;background:var(--carte);border-left:6px solid var(--c);border-radius:8px;padding:8px 10px;margin:6px 0}
-.bloc>div{flex:1;min-width:0;cursor:pointer}.bloc small{display:block;color:var(--doux)}.fait b{text-decoration:line-through;opacity:.6}
-.fixe{border:1px solid var(--encre);border-left:6px solid var(--c)}.facultatif{border:1px dashed var(--trait);border-left:6px solid var(--c)}
-input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:#9a7d2e}
-progress{width:100%;height:10px;accent-color:#c9a640}
-#prieres button{flex:1;min-width:88px}#prieres .faite{background:var(--jaune)}#prieres .non_concernee{background:repeating-linear-gradient(45deg,var(--trait) 0 4px,var(--carte) 4px 9px)}
-dialog{border:0;border-radius:16px;background:var(--fond);color:var(--encre);width:min(420px,92vw)}dialog input,dialog select{width:100%;margin:4px 0}
+:root{--fond:#f7f2e7;--carte:#fffdf8;--encre:#4a3f35;--doux:#8d7d6b;--trait:#ebe2d1;--jaune:#f2dc94}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--fond);color:var(--encre);font:16px/1.5 Figtree,-apple-system,sans-serif;padding:env(safe-area-inset-top) 20px 48px}
+main{max-width:1040px;margin:auto}h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500}h1{font-size:2.3rem;line-height:1.15;margin:28px 0 18px}h1::first-letter{text-transform:uppercase}h2{font-size:1.3rem;margin:0 0 10px}h2 span{font:400 .9rem Figtree,sans-serif;color:var(--doux)}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--trait);border-radius:14px;background:var(--carte);padding:9px 15px;min-height:44px}
+button{border-radius:99px;cursor:pointer}button.fort{background:var(--jaune);border-color:var(--jaune);font-weight:600}
+nav,.ligne{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#sortir{margin-left:auto;background:none;border:0;color:var(--doux)}
+#login{max-width:380px;margin:12vh auto;background:var(--carte);border-radius:32px;padding:36px 30px;text-align:center}#login::before{content:"";display:block;width:64px;height:64px;margin:auto;border-radius:50%;background:var(--jaune)}#login input,#login button{width:100%;background-color:var(--fond)}#login button{background:var(--jaune)}
+.cols{display:grid;gap:18px;margin-top:20px;align-items:start}@media(min-width:760px){.cols{grid-template-columns:3fr 2fr}}
+.cols section{background:var(--carte);border-radius:26px;padding:22px}#planning:empty::after{content:"Journée libre pour l’instant. Touche « Ajouter » pour la remplir.";color:var(--doux)}
+.bloc{display:flex;gap:12px;align-items:center;background:var(--carte);background:color-mix(in srgb,var(--c) 20%,var(--carte));border-radius:18px;padding:12px 16px;margin:8px 0}
+.bloc>div{flex:1;min-width:0;cursor:pointer}.bloc b{font-weight:600}.bloc small{display:block;color:var(--doux)}.fait b{text-decoration:line-through;opacity:.55}
+.fixe{box-shadow:inset 5px 0 var(--c)}.facultatif{border:1px dashed var(--c);background:none}
+input[type=checkbox]{width:26px;height:26px;min-height:0;accent-color:#a8873a}
+progress{appearance:none;width:100%;height:8px;border:0;border-radius:9px;overflow:hidden;background:var(--trait);margin-bottom:10px}progress::-webkit-progress-bar{background:var(--trait)}progress::-webkit-progress-value{background:#d9b650}progress::-moz-progress-bar{background:#d9b650}
+#objectifs{margin-bottom:24px}#prieres{margin-bottom:8px}#prieres button{flex:1;min-width:90px}#prieres .faite{background:var(--jaune)}#prieres .non_concernee{background:repeating-linear-gradient(45deg,var(--trait) 0 4px,var(--carte) 4px 9px)}small{color:var(--doux)}
+.semaine{display:grid;gap:10px;margin-top:14px}.semaine>div{background:var(--carte);border-radius:20px;padding:8px}.semaine button{width:100%}@media(min-width:900px){main{max-width:1300px}.semaine{grid-template-columns:repeat(7,minmax(0,1fr))}.semaine .bloc{gap:4px;padding:8px;font-size:.84rem;overflow-wrap:anywhere;border-radius:12px}}
+dialog{border:0;border-radius:26px;padding:22px;background:var(--fond);color:var(--encre);width:min(440px,92vw)}dialog::backdrop{background:#4a3f3566}dialog input,dialog select{width:100%;margin:4px 0}
 [hidden]{display:none!important}
 </style></head><body><main>
 <form id="login" hidden><h1>Mon année</h1><p><input id="mail" type="email" placeholder="E-mail" required autocomplete="username"></p><p><input id="mdp" type="password" placeholder="Mot de passe" required autocomplete="current-password"></p><button class="fort">Me connecter</button></form>
 <div id="app" hidden><h1 id="titre"></h1>
-<nav><button id="avant" aria-label="Jour précédent">‹</button><input id="date" type="date"><button id="apres" aria-label="Jour suivant">›</button><button id="ajd">Aujourd’hui</button><button id="plus" class="fort">Ajouter</button><button id="sortir">Déconnexion</button></nav>
-<div class="cols"><section><h2>Planning</h2><div id="planning"></div></section>
+<nav><button id="avant" aria-label="Jour précédent">‹</button><input id="date" type="date"><button id="apres" aria-label="Jour suivant">›</button><button id="ajd">Aujourd’hui</button><button id="vue">Semaine</button><button id="fixes">Mes horaires fixes</button><button id="plus" class="fort">Ajouter</button><button id="sortir">Déconnexion</button></nav>
+<p id="bilan" hidden></p><div id="sem" class="semaine" hidden></div><div id="jr" class="cols"><section><h2>Planning</h2><div id="planning"></div></section>
 <section><h2>Objectifs <span id="pct"></span></h2><progress id="barre" max="100" value="0"></progress><div id="objectifs"></div>
 <h2>Prières <span id="nb"></span></h2><progress id="barre2" max="5" value="0"></progress><div id="prieres" class="ligne"></div><small>Touche une prière : à faire, faite, pas concernée.</small></section></div></div>
 <dialog id="dlg"><form id="f" method="dialog"><input id="t" placeholder="Titre" required>
@@ -30,6 +34,7 @@ dialog{border:0;border-radius:16px;background:var(--fond);color:var(--encre);wid
 <select id="cat"></select><select id="pr"><option value="fixe">Obligation fixe</option><option value="important" selected>Important</option><option value="facultatif">Facultatif</option></select>
 <input id="d" type="date" required><label>Début (vide : sans horaire)<input id="h1" type="time"></label><label>Fin<input id="h2" type="time"></label>
 <input id="n" placeholder="Notes, items (ex. 224, 234)">
+<select id="rep"><option value="">Une seule fois</option><option value="7">Chaque semaine</option><option value="14">Une semaine sur deux</option></select><label id="ju">Jusqu’au<input id="jusqua" type="date" value="2027-06-30"></label><select id="portee"><option value="1">Seulement celle-ci</option><option value="s">Celle-ci et les suivantes</option><option value="t">Toute la série</option></select>
 <p class="ligne"><button class="fort">Enregistrer</button><button type="button" id="fermer">Annuler</button><button type="button" id="suppr">Supprimer</button></p></form></dialog>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
@@ -38,13 +43,23 @@ const db=supabase.createClient('https://hmmabqziwhieigsvxwto.supabase.co','sb_pu
 const $=id=>document.getElementById(id),P=['fajr','dhuhr','asr','maghrib','isha'];
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const hm=s=>new Date(s).toTimeString().slice(0,5);
-let jour=iso(new Date()),acts=[],cats=[],edit=null,tour=0;
+let jour=iso(new Date()),acts=[],cats=[],edit=null,tour=0,semaine=false;
+const plusJ=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return iso(x)};
+const ligneA=(base,d,h,f)=>({...base,debut:new Date(d+'T'+(h||'00:00')).toISOString(),fin:h?new Date(d+'T'+f).toISOString():null});
+function serie(base,d,h,f,pas,jusqua){const l=[];for(let x=d;x<=jusqua;x=plusJ(x,pas))l.push({...ligneA(base,x,h,f),id:crypto.randomUUID()});l.forEach(v=>{v.serie_id=l[0].id;v.occurrence=iso(new Date(v.debut))});return l}
+async function conflits(l){const c=l.filter(v=>v.fin&&v.genre!=='libre');if(!c.length)return[];
+ const a=await ok(db.from('activites').select('id,titre,debut,fin').is('supprime_le',null).lt('debut',c.map(v=>v.fin).sort().pop()).gt('fin',c.map(v=>v.debut).sort()[0]));
+ const ids=new Set(l.map(v=>v.id));return a.filter(x=>!ids.has(x.id)&&c.some(v=>new Date(x.debut)<new Date(v.fin)&&new Date(x.fin)>new Date(v.debut)))}
 async function ok(q){const{data,error}=await q;if(error){alert('Non enregistré ou non chargé : '+error.message);throw error}return data}
 async function charger(){
- const moi=++tour,a=new Date(jour+'T00:00'),b=new Date(a);b.setDate(b.getDate()+1);
+ const moi=++tour,a=new Date(jour+'T00:00');if(semaine)a.setDate(a.getDate()-(a.getDay()+6)%7);const b=new Date(a);b.setDate(b.getDate()+(semaine?7:1));
  const[x,p,c]=await Promise.all([ok(db.from('activites').select('*').is('supprime_le',null).gte('debut',a.toISOString()).lt('debut',b.toISOString()).order('debut')),ok(db.from('suivi_jour').select('*').eq('jour',jour)),ok(db.from('categories').select('*').order('nom'))]);
  if(moi!==tour)return;acts=x;cats=c;
  $('date').value=jour;$('titre').textContent=a.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('jr').hidden=semaine;$('sem').hidden=$('bilan').hidden=!semaine;$('vue').textContent=semaine?'Journée':'Semaine';
+ if(semaine){const t=acts.filter(v=>v.genre!=='libre');$('titre').textContent='Semaine du '+a.toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+  $('bilan').textContent=`${t.filter(v=>v.statut==='faite').length} sur ${t.length} activités faites`;
+  $('sem').replaceChildren(...[0,1,2,3,4,5,6].map(i=>{const d=plusJ(iso(a),i),col=document.createElement('div'),h=document.createElement('button');h.textContent=new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'});h.onclick=()=>{semaine=false;jour=d;charger()};col.append(h,...acts.filter(v=>iso(new Date(v.debut))===d).map(carte));return col}));return}
  $('planning').replaceChildren(...acts.filter(v=>v.fin).map(carte));
  const o=acts.filter(v=>v.genre!=='libre'),n=o.filter(v=>v.statut==='faite').length,pc=o.length?Math.round(100*n/o.length):0;
  $('objectifs').replaceChildren(...acts.filter(v=>!v.fin).map(carte));
@@ -63,17 +78,33 @@ function carte(v){
  return e}
 function ouvrir(v){edit=v;$('f').reset();$('cat').replaceChildren(...cats.map(c=>new Option(c.nom,c.id)));
  $('d').value=jour;if(v){$('t').value=v.titre;$('g').value=v.genre;$('cat').value=v.categorie_id;$('pr').value=v.priorite;$('n').value=v.notes||'';if(v.fin){$('h1').value=hm(v.debut);$('h2').value=hm(v.fin)}}
- $('suppr').hidden=!v;$('dlg').showModal()}
-$('f').onsubmit=async ev=>{ev.preventDefault();const d=$('d').value,h=$('h1').value,f=$('h2').value;
+ $('suppr').hidden=!v;$('rep').hidden=!!v;$('ju').hidden=true;$('portee').hidden=!v?.serie_id;$('dlg').showModal()}
+async function cibles(){const p=$('portee').value;if(!edit.serie_id||p==='1')return[edit];let q=db.from('activites').select('*').eq('serie_id',edit.serie_id).is('supprime_le',null);if(p==='s')q=q.gte('debut',edit.debut);return ok(q)}
+let occupe=false;
+$('f').onsubmit=async ev=>{ev.preventDefault();if(occupe)return;const d=$('d').value,h=$('h1').value,f=$('h2').value,pas=+$('rep').value;
  if((h||f)&&!(h&&f&&f>h))return alert('Indique un début et une fin, la fin après le début.');
- const debut=new Date(d+'T'+(h||'00:00')).toISOString(),fin=h?new Date(d+'T'+f).toISOString():null;
- if(fin){const autres=await ok(db.from('activites').select('id,titre,debut,fin').is('supprime_le',null).lt('debut',fin).gt('fin',debut));
-  const c=autres.filter(v=>v.id!==edit?.id);if(c.length&&!confirm('Conflit avec : '+c.map(v=>v.titre).join(', ')+'. Enregistrer quand même ?'))return}
- const ligne={titre:$('t').value,genre:$('g').value,categorie_id:$('cat').value||null,priorite:$('pr').value,notes:$('n').value,debut,fin};
- await ok(edit?db.from('activites').update(ligne).eq('id',edit.id):db.from('activites').insert(ligne));$('dlg').close();jour=d;charger()};
-$('suppr').onclick=async()=>{if(!confirm('Supprimer ?'))return;await ok(db.from('activites').update({supprime_le:new Date().toISOString()}).eq('id',edit.id));$('dlg').close();charger()};
+ const base={titre:$('t').value,genre:$('g').value,categorie_id:$('cat').value||null,priorite:$('pr').value,notes:$('n').value};
+ occupe=true;try{let l;
+ if(edit){const delta=Math.round((new Date(d+'T12:00')-new Date(iso(new Date(edit.debut))+'T12:00'))/864e5);l=(await cibles()).map(v=>({...v,...ligneA(base,plusJ(iso(new Date(v.debut)),delta),h,f)}))}
+ else l=pas?serie(base,d,h,f,pas,$('jusqua').value):[ligneA(base,d,h,f)];
+ if(!l.length)return alert('La date de fin de répétition est avant la première séance.');
+ const c=await conflits(l);if(c.length&&!confirm(c.length+' conflit(s), dont : '+c[0].titre+'. Enregistrer quand même ?'))return;
+ await ok(edit?db.from('activites').upsert(l):db.from('activites').insert(l));$('dlg').close();jour=d;charger()}finally{occupe=false}};
+$('rep').onchange=()=>$('ju').hidden=!$('rep').value;
+$('suppr').onclick=async()=>{if(!confirm('Supprimer ?'))return;const t=new Date().toISOString();await ok(db.from('activites').upsert((await cibles()).map(v=>({...v,supprime_le:t}))));$('dlg').close();charger()};
+$('fixes').onclick=async()=>{if(occupe||!confirm('Ajouter arabe (lundi, mercredi), stages (lundi au vendredi, une semaine sur deux) et famille (samedi) ?'))return;occupe=true;try{
+ const deja=await ok(db.from('activites').select('titre').in('titre',['Cours d’arabe','Stage','Temps en famille']).is('supprime_le',null));
+ const n=x=>cats.find(c=>c.nom===x)?.id||null,l=[];
+ const add=(titre,cat,d,h,f,pas,fin)=>{if(!deja.some(v=>v.titre===titre))l.push(...serie({titre,genre:titre==='Temps en famille'?'libre':'evenement',categorie_id:n(cat),priorite:'fixe',notes:''},d,h,f,pas,fin))};
+ add('Cours d’arabe','Arabe','2026-12-28','19:00','21:00',7,'2027-05-31');add('Cours d’arabe','Arabe','2026-12-30','19:00','21:00',7,'2027-05-31');
+ for(let i=0;i<5;i++)add('Stage','Stage',plusJ('2026-12-28',i),'09:00','12:30',14,'2027-06-30');
+ add('Temps en famille','Personnel','2026-12-26','15:00','23:00',7,'2027-12-31');
+ const hors=l.filter(v=>!(v.titre==='Cours d’arabe'&&v.occurrence>='2027-02-08'&&v.occurrence<='2027-03-09'));
+ if(!hors.length)return alert('Ces horaires sont déjà ajoutés.');
+ const c=await conflits(hors);await ok(db.from('activites').insert(hors));alert(hors.length+' créneaux ajoutés'+(c.length?', '+c.length+' conflit(s) avec l’existant':'')+'.');charger()}finally{occupe=false}};
 $('fermer').onclick=()=>$('dlg').close();$('plus').onclick=()=>ouvrir(null);
-const bouger=n=>{const d=new Date(jour+'T12:00');d.setDate(d.getDate()+n);jour=iso(d);charger()};
+const bouger=n=>{jour=plusJ(jour,semaine?7*n:n);charger()};
+$('vue').onclick=()=>{semaine=!semaine;charger()};
 $('avant').onclick=()=>bouger(-1);$('apres').onclick=()=>bouger(1);$('ajd').onclick=()=>{jour=iso(new Date());charger()};
 $('date').onchange=()=>{if($('date').value){jour=$('date').value;charger()}};
 async function entrer(){$('login').hidden=true;$('app').hidden=false;
