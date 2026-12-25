@@ -1,0 +1,86 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mon année">
+<link rel="apple-touch-icon" href="icone.png"><title>Mon année</title>
+<style>
+:root{--fond:#f6f1e6;--carte:#fffcf5;--encre:#46392d;--doux:#857463;--trait:#ded3c0;--jaune:#ecd079}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.45 ui-rounded,-apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px 40px}
+main{max-width:960px;margin:auto}h1{font:600 1.7rem ui-serif,Georgia,serif;margin:14px 0}h2{font-size:1.05rem;margin:22px 0 8px}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--trait);border-radius:10px;background:var(--carte);padding:9px 12px;min-height:42px}
+button.fort{background:var(--jaune);border-color:var(--jaune);font-weight:600}
+nav,.ligne{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cols{display:grid;gap:0 28px}@media(min-width:760px){.cols{grid-template-columns:3fr 2fr}}
+.bloc{display:flex;gap:10px;align-items:center;background:var(--carte);border-left:6px solid var(--c);border-radius:8px;padding:8px 10px;margin:6px 0}
+.bloc>div{flex:1;min-width:0;cursor:pointer}.bloc small{display:block;color:var(--doux)}.fait b{text-decoration:line-through;opacity:.6}
+.fixe{border:1px solid var(--encre);border-left:6px solid var(--c)}.facultatif{border:1px dashed var(--trait);border-left:6px solid var(--c)}
+input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:#9a7d2e}
+progress{width:100%;height:10px;accent-color:#c9a640}
+#prieres button{flex:1;min-width:88px}#prieres .faite{background:var(--jaune)}#prieres .non_concernee{background:repeating-linear-gradient(45deg,var(--trait) 0 4px,var(--carte) 4px 9px)}
+dialog{border:0;border-radius:16px;background:var(--fond);color:var(--encre);width:min(420px,92vw)}dialog input,dialog select{width:100%;margin:4px 0}
+[hidden]{display:none!important}
+</style></head><body><main>
+<form id="login" hidden><h1>Mon année</h1><p><input id="mail" type="email" placeholder="E-mail" required autocomplete="username"></p><p><input id="mdp" type="password" placeholder="Mot de passe" required autocomplete="current-password"></p><button class="fort">Me connecter</button></form>
+<div id="app" hidden><h1 id="titre"></h1>
+<nav><button id="avant" aria-label="Jour précédent">‹</button><input id="date" type="date"><button id="apres" aria-label="Jour suivant">›</button><button id="ajd">Aujourd’hui</button><button id="plus" class="fort">Ajouter</button><button id="sortir">Déconnexion</button></nav>
+<div class="cols"><section><h2>Planning</h2><div id="planning"></div></section>
+<section><h2>Objectifs <span id="pct"></span></h2><progress id="barre" max="100" value="0"></progress><div id="objectifs"></div>
+<h2>Prières <span id="nb"></span></h2><progress id="barre2" max="5" value="0"></progress><div id="prieres" class="ligne"></div><small>Touche une prière : à faire, faite, pas concernée.</small></section></div></div>
+<dialog id="dlg"><form id="f" method="dialog"><input id="t" placeholder="Titre" required>
+<select id="g"><option value="seance">Séance</option><option value="evenement">Événement</option><option value="tache">Objectif ou tâche</option><option value="libre">Temps libre</option></select>
+<select id="cat"></select><select id="pr"><option value="fixe">Obligation fixe</option><option value="important" selected>Important</option><option value="facultatif">Facultatif</option></select>
+<input id="d" type="date" required><label>Début (vide : sans horaire)<input id="h1" type="time"></label><label>Fin<input id="h2" type="time"></label>
+<input id="n" placeholder="Notes, items (ex. 224, 234)">
+<p class="ligne"><button class="fort">Enregistrer</button><button type="button" id="fermer">Annuler</button><button type="button" id="suppr">Supprimer</button></p></form></dialog>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+const db=supabase.createClient('https://hmmabqziwhieigsvxwto.supabase.co','sb_publishable_84QXNXa9scdKzxxz49mfEA_gm64QO6u');
+const $=id=>document.getElementById(id),P=['fajr','dhuhr','asr','maghrib','isha'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hm=s=>new Date(s).toTimeString().slice(0,5);
+let jour=iso(new Date()),acts=[],cats=[],edit=null,tour=0;
+async function ok(q){const{data,error}=await q;if(error){alert('Non enregistré ou non chargé : '+error.message);throw error}return data}
+async function charger(){
+ const moi=++tour,a=new Date(jour+'T00:00'),b=new Date(a);b.setDate(b.getDate()+1);
+ const[x,p,c]=await Promise.all([ok(db.from('activites').select('*').is('supprime_le',null).gte('debut',a.toISOString()).lt('debut',b.toISOString()).order('debut')),ok(db.from('suivi_jour').select('*').eq('jour',jour)),ok(db.from('categories').select('*').order('nom'))]);
+ if(moi!==tour)return;acts=x;cats=c;
+ $('date').value=jour;$('titre').textContent=a.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('planning').replaceChildren(...acts.filter(v=>v.fin).map(carte));
+ const o=acts.filter(v=>v.genre!=='libre'),n=o.filter(v=>v.statut==='faite').length,pc=o.length?Math.round(100*n/o.length):0;
+ $('objectifs').replaceChildren(...acts.filter(v=>!v.fin).map(carte));
+ $('pct').textContent=`: ${n} sur ${o.length} (${pc} %)`;$('barre').value=pc;
+ let faites=0;$('prieres').replaceChildren(...P.map(code=>{const s=p.find(v=>v.code===code)?.statut||'a_faire';if(s==='faite')faites++;
+  const e=document.createElement('button');e.className=s;e.textContent=code[0].toUpperCase()+code.slice(1)+(s==='faite'?' ✓':'');
+  e.onclick=async()=>{const suite={a_faire:'faite',faite:'non_concernee',non_concernee:'a_faire'}[s];await ok(db.from('suivi_jour').upsert({jour,code,statut:suite},{onConflict:'user_id,jour,code'}));charger()};return e}));
+ $('nb').textContent=`: ${faites} sur 5`;$('barre2').value=faites}
+function carte(v){
+ const e=document.createElement('div');e.className='bloc '+v.priorite+(v.statut==='faite'?' fait':'');
+ e.style.setProperty('--c',cats.find(c=>c.id===v.categorie_id)?.couleur||'#bba98f');
+ const z=document.createElement('div'),t=document.createElement('b'),s=document.createElement('small');t.textContent=v.titre;
+ s.textContent=[v.fin&&hm(v.debut)+' – '+hm(v.fin),cats.find(c=>c.id===v.categorie_id)?.nom,v.notes].filter(Boolean).join(', ');
+ z.append(t,s);z.onclick=()=>ouvrir(v);e.append(z);
+ if(v.genre!=='libre'){const k=document.createElement('input');k.type='checkbox';k.checked=v.statut==='faite';k.ariaLabel='Faite';k.onchange=async()=>{await ok(db.from('activites').update({statut:k.checked?'faite':'a_faire'}).eq('id',v.id));charger()};e.append(k)}
+ return e}
+function ouvrir(v){edit=v;$('f').reset();$('cat').replaceChildren(...cats.map(c=>new Option(c.nom,c.id)));
+ $('d').value=jour;if(v){$('t').value=v.titre;$('g').value=v.genre;$('cat').value=v.categorie_id;$('pr').value=v.priorite;$('n').value=v.notes||'';if(v.fin){$('h1').value=hm(v.debut);$('h2').value=hm(v.fin)}}
+ $('suppr').hidden=!v;$('dlg').showModal()}
+$('f').onsubmit=async ev=>{ev.preventDefault();const d=$('d').value,h=$('h1').value,f=$('h2').value;
+ if((h||f)&&!(h&&f&&f>h))return alert('Indique un début et une fin, la fin après le début.');
+ const debut=new Date(d+'T'+(h||'00:00')).toISOString(),fin=h?new Date(d+'T'+f).toISOString():null;
+ if(fin){const autres=await ok(db.from('activites').select('id,titre,debut,fin').is('supprime_le',null).lt('debut',fin).gt('fin',debut));
+  const c=autres.filter(v=>v.id!==edit?.id);if(c.length&&!confirm('Conflit avec : '+c.map(v=>v.titre).join(', ')+'. Enregistrer quand même ?'))return}
+ const ligne={titre:$('t').value,genre:$('g').value,categorie_id:$('cat').value||null,priorite:$('pr').value,notes:$('n').value,debut,fin};
+ await ok(edit?db.from('activites').update(ligne).eq('id',edit.id):db.from('activites').insert(ligne));$('dlg').close();jour=d;charger()};
+$('suppr').onclick=async()=>{if(!confirm('Supprimer ?'))return;await ok(db.from('activites').update({supprime_le:new Date().toISOString()}).eq('id',edit.id));$('dlg').close();charger()};
+$('fermer').onclick=()=>$('dlg').close();$('plus').onclick=()=>ouvrir(null);
+const bouger=n=>{const d=new Date(jour+'T12:00');d.setDate(d.getDate()+n);jour=iso(d);charger()};
+$('avant').onclick=()=>bouger(-1);$('apres').onclick=()=>bouger(1);$('ajd').onclick=()=>{jour=iso(new Date());charger()};
+$('date').onchange=()=>{if($('date').value){jour=$('date').value;charger()}};
+async function entrer(){$('login').hidden=true;$('app').hidden=false;
+ if(!(await ok(db.from('categories').select('id').limit(1))).length)await ok(db.from('categories').insert([['Médecine','#d9b44a'],['Stage','#9b8069'],['Arabe','#8a9a6b'],['Religion','#b58f9c'],['Sport','#c98a62'],['Personnel','#8fa3ad']].map(([nom,couleur])=>({nom,couleur}))));
+ charger()}
+$('login').onsubmit=async e=>{e.preventDefault();await ok(db.auth.signInWithPassword({email:$('mail').value,password:$('mdp').value}));entrer()};
+$('sortir').onclick=async()=>{await db.auth.signOut();location.reload()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('app').hidden)charger()});
+db.auth.getSession().then(({data})=>data.session?entrer():$('login').hidden=false);
+</script></body></html>
