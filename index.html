@@ -1,12 +1,12 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mon année">
-<link rel="apple-touch-icon" href="icone.png"><title>Mon année</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="icone2.png"><title>Mon année</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--fond:#f7f2e7;--carte:#fffdf8;--encre:#4a3f35;--doux:#8d7d6b;--trait:#ebe2d1;--jaune:#f2dc94}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--fond);color:var(--encre);font:16px/1.5 "Plus Jakarta Sans",-apple-system,sans-serif;padding:env(safe-area-inset-top) 20px 48px}
-main{max-width:1040px;margin:auto}h1,h2{font-family:Outfit,sans-serif;font-weight:600}h1{font-size:2.3rem;line-height:1.15;margin:28px 0 18px}h1::first-letter{text-transform:uppercase}h2{font-size:1.3rem;margin:0 0 10px}h2 span{font:400 .9rem "Plus Jakarta Sans",sans-serif;color:var(--doux)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--fond);color:var(--encre);font:16px/1.5 "DM Sans",-apple-system,sans-serif;padding:env(safe-area-inset-top) 20px 48px}
+main{max-width:1040px;margin:auto}h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600}h1{font-size:2.3rem;line-height:1.15;margin:28px 0 18px}h1::first-letter{text-transform:uppercase}h2{font-size:1.3rem;margin:0 0 10px}h2 span{font:400 .9rem "DM Sans",sans-serif;color:var(--doux)}
 button,input,select{font:inherit;color:inherit;border:1px solid var(--trait);border-radius:14px;background:var(--carte);padding:9px 15px;min-height:44px}
 button{border-radius:99px;cursor:pointer}button.fort{background:var(--jaune);border-color:var(--jaune);font-weight:600}
 nav,.ligne{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#sortir{margin-left:auto;background:none;border:0;color:var(--doux)}
@@ -26,18 +26,27 @@ h1{background:linear-gradient(100deg,#f9c9b6,#f7dd92 50%,#cfe3c4);border-radius:
 button.fort{background:linear-gradient(100deg,#f7b7a3,#f5d37c);border:0}button.actif{background:#d9cdf3;border-color:#d9cdf3;font-weight:600}
 .cols section:first-child{background:#fffaf4;border-top:8px solid #f4bba7}.cols section+section{background:#f7f3ff;border-top:8px solid #c3b3ea}
 .semaine>div:nth-child(odd){background:#fff0e8}.semaine>div:nth-child(even){background:#eef6ea}
-#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}#stats div{border-radius:20px;padding:14px;background:#fde3d8}#stats div:nth-child(4n+2){background:#fbedb9}#stats div:nth-child(4n+3){background:#dcecd3}#stats div:nth-child(4n){background:#e5dcf8}#stats b{display:block;font:600 1.8rem Outfit,sans-serif}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}#stats div{border-radius:20px;padding:14px;background:#fde3d8}#stats div:nth-child(4n+2){background:#fbedb9}#stats div:nth-child(4n+3){background:#dcecd3}#stats div:nth-child(4n){background:#e5dcf8}#stats b{display:block;font:600 1.8rem "Playfair Display",Georgia,serif}
 #liste .bloc{cursor:pointer;--c:#b9a6e8}#liste .bloc:nth-child(3n+1){--c:#f2a58c}#liste .bloc:nth-child(3n+2){--c:#e8c24f}
 #fiche label{display:flex;gap:10px;align-items:center;margin:6px 0}#fiche label input[type=date],#fiche select{width:auto}
+body{background:#fbf4ec;color:#43202b;padding-bottom:110px}:root{--encre:#43202b;--doux:#93717a;--trait:#eeddd5;--jaune:#f3d9a4}
+h1{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150'%3E%3Cg transform='translate(205 45) scale(1.2)' fill='%23e9a3ae'%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(0)'/%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(72)'/%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(144)'/%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(216)'/%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(288)'/%3E%3Ccircle r='8' fill='%23d9ae55'/%3E%3C/g%3E%3Cg transform='translate(150 115) scale(0.8)' fill='%23f6d3cc'%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(0)'/%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(72)'/%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(144)'/%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(216)'/%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(288)'/%3E%3Ccircle r='8' fill='%23d9ae55'/%3E%3C/g%3E%3Cg transform='translate(240 120) scale(0.9)' fill='%23a4ad77'%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(0)'/%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(72)'/%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(144)'/%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(216)'/%3E%3Cellipse cy='-17' rx='11' ry='18' transform='rotate(288)'/%3E%3Ccircle r='8' fill='%23d9ae55'/%3E%3C/g%3E%3C/svg%3E") right center/auto 100% no-repeat,linear-gradient(120deg,#6e1f3a,#a2495f);color:#fff6ee;font-style:italic;font-weight:500;min-height:150px;padding:88px 26px 18px;border-radius:30px;text-shadow:0 1px 8px #3a0d1c}
+h1.photo{background:linear-gradient(transparent 30%,#3a0d1ccc),var(--photo) center/cover;min-height:230px;padding-top:165px}h2{color:#6e1f3a}
+button.fort{background:#6e1f3a;color:#fff6ee}button.actif{background:#6e1f3a;color:#fff6ee;border-color:#6e1f3a}
+.cols section:first-child{background:#fffaf6;border:1px solid #f0d5d3;border-top:6px solid #d98b9a}.cols section+section{background:#f4f3e6;border-top:6px solid #8d9560}
+#tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:4px;background:#fffaf6;border:1px solid #e6c9c4;border-radius:99px;padding:6px;box-shadow:0 8px 24px #6e1f3a26;z-index:5;white-space:nowrap}#tabs button{border:0;padding:8px 16px}#tabs button.actif{background:#6e1f3a}
+#mois{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px}#mois>b{text-align:center;color:var(--doux);font-size:.85rem}#mois button{border-radius:14px;min-height:92px;padding:4px;display:flex;flex-direction:column;gap:2px;overflow:hidden}#mois span{font-size:.66rem;border-radius:6px;padding:0 4px;text-align:left;overflow:hidden;white-space:nowrap}
+#obs{background:#fdeee9;border-radius:26px;padding:20px;margin-top:14px}#obs select{max-width:100%}#obs input{width:90px}
+#habitudes button.faite{background:#cfd5a8}
 [hidden]{display:none!important}
 </style></head><body><main>
 <form id="login" hidden><h1>Mon année</h1><p><input id="mail" type="email" placeholder="E-mail" required autocomplete="username"></p><p><input id="mdp" type="password" placeholder="Mot de passe" required autocomplete="current-password"></p><button class="fort">Me connecter</button></form>
 <div id="app" hidden><h1 id="titre"></h1>
-<nav><button id="mes">Mes items</button><button id="avant" aria-label="Jour précédent">‹</button><input id="date" type="date"><button id="apres" aria-label="Jour suivant">›</button><button id="ajd">Aujourd’hui</button><button id="vue">Semaine</button><button id="fixes">Mes horaires fixes</button><button id="plus" class="fort">Ajouter</button><button id="sortir">Déconnexion</button></nav>
-<div id="it" hidden><div id="stats"></div><div class="ligne"><input id="q" placeholder="Numéro ou titre"><select id="fc"></select><select id="fe"><option value="">Tous les états</option><option value="0">Jamais lus</option><option value="r">À revoir</option><option value="q">QCM à refaire</option></select></div><div id="liste"></div></div><dialog id="fiche"></dialog><p id="bilan" hidden></p><div id="sem" class="semaine" hidden></div><div id="jr" class="cols"><section><h2>Planning</h2><div id="planning"></div></section>
+<nav><button id="avant" aria-label="Jour précédent">‹</button><input id="date" type="date"><button id="apres" aria-label="Jour suivant">›</button><button id="ajd">Aujourd’hui</button><button id="fixes">Mes horaires fixes</button><button id="plus" class="fort">Ajouter</button><button id="sortir">Déconnexion</button></nav>
+<div id="it" hidden><div id="stats"></div><div class="ligne"><input id="q" placeholder="Numéro ou titre"><select id="fc"></select><select id="fe"><option value="">Tous les états</option><option value="0">Jamais lus</option><option value="r">À revoir</option><option value="q">QCM à refaire</option></select></div><div id="liste"></div></div><dialog id="fiche"></dialog><p id="bilan" hidden></p><div id="obs" hidden></div><div id="mois" hidden></div><div id="sem" class="semaine" hidden></div><div id="jr" class="cols"><section><h2>Planning</h2><div id="planning"></div></section>
 <section><h2>Objectifs <span id="pct"></span></h2><progress id="barre" max="100" value="0"></progress><div id="objectifs"></div>
-<h2>Prières <span id="nb"></span></h2><progress id="barre2" max="5" value="0"></progress><div id="prieres" class="ligne"></div><small>Touche une prière : à faire, faite, pas concernée.</small></section></div></div>
-<dialog id="dlg"><form id="f" method="dialog"><input id="t" placeholder="Titre" required>
+<h2>Prières <span id="nb"></span></h2><progress id="barre2" max="5" value="0"></progress><div id="prieres" class="ligne"></div><small>Touche une prière : à faire, faite, pas concernée.</small><h2>Habitudes</h2><div id="habitudes" class="ligne"></div></section></div></div>
+<div id="tabs"><button data-v="j" class="actif">Journée</button><button data-v="s">Semaine</button><button data-v="m">Mois</button><button data-v="i">Items</button></div><label class="ligne"><small>Photo du bandeau (sur cet appareil)</small><input id="photo" type="file" accept="image/*"></label><dialog id="dlg"><form id="f" method="dialog"><input id="t" placeholder="Titre" required>
 <select id="g"><option value="seance">Séance</option><option value="evenement">Événement</option><option value="tache">Objectif ou tâche</option><option value="libre">Temps libre</option></select>
 <select id="cat"></select><select id="pr"><option value="fixe">Obligation fixe</option><option value="important" selected>Important</option><option value="facultatif">Facultatif</option></select>
 <input id="d" type="date" required><label>Début (vide : sans horaire)<input id="h1" type="time"></label><label>Fin<input id="h2" type="time"></label>
@@ -51,7 +60,7 @@ const db=supabase.createClient('https://hmmabqziwhieigsvxwto.supabase.co','sb_pu
 const $=id=>document.getElementById(id),P=['fajr','dhuhr','asr','maghrib','isha'];
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const hm=s=>new Date(s).toTimeString().slice(0,5);
-let jour=iso(new Date()),acts=[],cats=[],edit=null,tour=0,semaine=false;
+let jour=iso(new Date()),acts=[],cats=[],edit=null,tour=0,semaine=false,mois=false;
 const plusJ=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return iso(x)};
 const ligneA=(base,d,h,f)=>({...base,debut:new Date(d+'T'+(h||'00:00')).toISOString(),fin:h?new Date(d+'T'+f).toISOString():null});
 function serie(base,d,h,f,pas,jusqua){const l=[];for(let x=d;x<=jusqua;x=plusJ(x,pas))l.push({...ligneA(base,x,h,f),id:crypto.randomUUID()});l.forEach(v=>{v.serie_id=l[0].id;v.occurrence=iso(new Date(v.debut))});return l}
@@ -60,14 +69,16 @@ async function conflits(l){const c=l.filter(v=>v.fin&&v.genre!=='libre');if(!c.l
  const ids=new Set(l.map(v=>v.id));return a.filter(x=>!ids.has(x.id)&&c.some(v=>new Date(x.debut)<new Date(v.fin)&&new Date(x.fin)>new Date(v.debut)))}
 async function ok(q){const{data,error}=await q;if(error){alert('Non enregistré ou non chargé : '+error.message);throw error}return data}
 async function charger(){
- const moi=++tour,a=new Date(jour+'T00:00');if(semaine)a.setDate(a.getDate()-(a.getDay()+6)%7);const b=new Date(a);b.setDate(b.getDate()+(semaine?7:1));
+ const moi=++tour,a=new Date(jour+'T00:00');if(mois)a.setDate(1);if(semaine||mois)a.setDate(a.getDate()-(a.getDay()+6)%7);const b=new Date(a);b.setDate(b.getDate()+(mois?42:semaine?7:1));
  const[x,p,c]=await Promise.all([ok(db.from('activites').select('*').is('supprime_le',null).gte('debut',a.toISOString()).lt('debut',b.toISOString()).order('debut')),ok(db.from('suivi_jour').select('*').eq('jour',jour)),ok(db.from('categories').select('*').order('nom'))]);
  if(moi!==tour)return;acts=x;cats=c;
  $('date').value=jour;$('titre').textContent=a.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
- $('jr').hidden=semaine;$('sem').hidden=$('bilan').hidden=!semaine;$('vue').textContent=semaine?'Journée':'Semaine';
- if(semaine){const t=acts.filter(v=>v.genre!=='libre');$('titre').textContent='Semaine du '+a.toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+ $('jr').hidden=semaine||mois;$('sem').hidden=$('bilan').hidden=$('obs').hidden=!semaine;$('mois').hidden=!mois;
+ if(mois){const m=new Date(jour+'T12:00');$('titre').textContent=m.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  $('mois').replaceChildren(...['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(t=>el('b',{textContent:t})),...Array.from({length:42},(_,i)=>{const d=plusJ(iso(a),i),l=acts.filter(v=>iso(new Date(v.debut))===d),x=el('button',{onclick:()=>{jour=d;aller('j')}},el('b',{textContent:+d.slice(8)}),...l.slice(0,3).map(v=>{const t=el('span',{textContent:v.titre});t.style.background=(cats.find(c=>c.id===v.categorie_id)?.couleur||'#bba98f')+'55';return t}));if(l.length>3)x.append(el('small',{textContent:'+'+(l.length-3)}));x.style.opacity=+d.slice(5,7)===m.getMonth()+1?1:.4;return x}));return}
+ if(semaine){objectifsSemaine(iso(a),moi);const t=acts.filter(v=>v.genre!=='libre');$('titre').textContent='Semaine du '+a.toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
   $('bilan').textContent=`${t.filter(v=>v.statut==='faite').length} sur ${t.length} activités faites`;
-  $('sem').replaceChildren(...[0,1,2,3,4,5,6].map(i=>{const d=plusJ(iso(a),i),col=document.createElement('div'),h=document.createElement('button');h.textContent=new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'});h.onclick=()=>{semaine=false;jour=d;charger()};col.append(h,...acts.filter(v=>iso(new Date(v.debut))===d).map(carte));return col}));return}
+  $('sem').replaceChildren(...[0,1,2,3,4,5,6].map(i=>{const d=plusJ(iso(a),i),col=document.createElement('div'),h=document.createElement('button');h.textContent=new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'});h.onclick=()=>{jour=d;aller('j')};col.append(h,...acts.filter(v=>iso(new Date(v.debut))===d).map(carte));return col}));return}
  $('planning').replaceChildren(...acts.filter(v=>v.fin).map(carte));
  const o=acts.filter(v=>v.genre!=='libre'),n=o.filter(v=>v.statut==='faite').length,pc=o.length?Math.round(100*n/o.length):0;
  $('objectifs').replaceChildren(...acts.filter(v=>!v.fin).map(carte));
@@ -75,7 +86,14 @@ async function charger(){
  let faites=0;$('prieres').replaceChildren(...P.map(code=>{const s=p.find(v=>v.code===code)?.statut||'a_faire';if(s==='faite')faites++;
   const e=document.createElement('button');e.className=s;e.textContent=code[0].toUpperCase()+code.slice(1)+(s==='faite'?' ✓':'');
   e.onclick=async()=>{const suite={a_faire:'faite',faite:'non_concernee',non_concernee:'a_faire'}[s];await ok(db.from('suivi_jour').upsert({jour,code,statut:suite},{onConflict:'user_id,jour,code'}));charger()};return e}));
- $('nb').textContent=`: ${faites} sur 5`;$('barre2').value=faites}
+ $('nb').textContent=`: ${faites} sur 5`;$('barre2').value=faites;
+ const hab=[['coran','Lecture du Coran'],['noms','Noms d’Allah'],['dhikr','Dhikr']];if(a.getDay()===5)hab.push(['don','Don du vendredi']);
+ $('habitudes').replaceChildren(...hab.map(([code,nom])=>{const f=p.find(v=>v.code===code)?.statut==='faite';return el('button',{className:f?'faite':'',textContent:nom+(f?' ✓':''),onclick:async()=>{await ok(db.from('suivi_jour').upsert({jour,code,statut:f?'a_faire':'faite'},{onConflict:'user_id,jour,code'}));charger()}})}))}
+async function objectifsSemaine(lundi,moi){const[o,le,ic,sm]=await Promise.all([ok(db.from('objectifs').select('*').eq('periode',lundi)),ok(db.from('lectures').select('*').gte('faite_le',lundi).lt('faite_le',plusJ(lundi,7))),tout('item_colleges','numero,college'),tout('suivi_modules','numero,module,specialite')]);
+ if(moi!==tour)return;const choix=el('select',{},...[...new Set(ic.map(x=>x.college))].sort().map(x=>new Option(x))),nb=el('input',{type:'number',min:1,placeholder:'Cours'});
+ $('obs').replaceChildren(el('h2',{textContent:'Mes cours de la semaine'}),...o.map(g=>{const num=new Set(ic.filter(x=>x.college===g.titre).map(x=>x.numero)),fait=new Set(le.filter(x=>num.has(x.numero)).map(x=>x.numero)).size;
+  return el('div',{},el('div',{className:'ligne'},el('span',{textContent:`${g.titre} : ${fait} vus sur ${g.cible}, reste ${Math.max(0,g.cible-fait)}`}),el('button',{textContent:'Retirer',onclick:async()=>{if(confirm('Retirer cet objectif ?')){await ok(db.from('objectifs').delete().eq('id',g.id));charger()}}})),el('progress',{max:g.cible,value:fait}))}),
+  el('div',{className:'ligne'},choix,nb,el('button',{className:'fort',textContent:'Fixer l’objectif',onclick:async()=>{if(+nb.value>0){await ok(db.from('objectifs').insert({titre:choix.value,periode:lundi,cible:+nb.value}));charger()}}})))}
 function carte(v){
  const e=document.createElement('div');e.className='bloc '+v.priorite+(v.statut==='faite'?' fait':'');
  e.style.setProperty('--c',cats.find(c=>c.id===v.categorie_id)?.couleur||'#bba98f');
@@ -111,13 +129,12 @@ $('fixes').onclick=async()=>{if(occupe||!confirm('Ajouter arabe (lundi, mercredi
  if(!hors.length)return alert('Ces horaires sont déjà ajoutés.');
  const c=await conflits(hors);await ok(db.from('activites').insert(hors));alert(hors.length+' créneaux ajoutés'+(c.length?', '+c.length+' conflit(s) avec l’existant':'')+'.');charger()}finally{occupe=false}};
 $('fermer').onclick=()=>$('dlg').close();$('plus').onclick=()=>ouvrir(null);
-const bouger=n=>{jour=plusJ(jour,semaine?7*n:n);charger()};
-$('vue').onclick=()=>{semaine=!semaine;charger()};
+const bouger=n=>{if(mois){const d=new Date(jour+'T12:00');d.setDate(1);d.setMonth(d.getMonth()+n);jour=iso(d)}else jour=plusJ(jour,semaine?7*n:n);charger()};
 $('avant').onclick=()=>bouger(-1);$('apres').onclick=()=>bouger(1);$('ajd').onclick=()=>{jour=iso(new Date());charger()};
 $('date').onchange=()=>{if($('date').value){jour=$('date').value;charger()}};
 async function entrer(){$('login').hidden=true;$('app').hidden=false;
- if(!(await ok(db.from('categories').select('id').limit(1))).length)await ok(db.from('categories').insert([['Médecine','#f0b429'],['Stage','#ee8a6b'],['Arabe','#6fb38a'],['Religion','#a78bda'],['Sport','#ef7fa4'],['Personnel','#62aed1']].map(([nom,couleur])=>({nom,couleur}))));
- for(const[a,b]of[['#d9b44a','#f0b429'],['#9b8069','#ee8a6b'],['#8a9a6b','#6fb38a'],['#b58f9c','#a78bda'],['#c98a62','#ef7fa4'],['#8fa3ad','#62aed1']])await ok(db.from('categories').update({couleur:b}).eq('couleur',a));
+ if(!(await ok(db.from('categories').select('id').limit(1))).length)await ok(db.from('categories').insert([['Médecine','#c99a3b'],['Stage','#a2495f'],['Arabe','#7c8450'],['Religion','#b06c96'],['Sport','#d9778c'],['Personnel','#c4825a']].map(([nom,couleur])=>({nom,couleur}))));
+ for(const[a,b]of[['#d9b44a','#f0b429'],['#9b8069','#ee8a6b'],['#8a9a6b','#6fb38a'],['#b58f9c','#a78bda'],['#c98a62','#ef7fa4'],['#8fa3ad','#62aed1'],['#f0b429','#c99a3b'],['#ee8a6b','#a2495f'],['#6fb38a','#7c8450'],['#a78bda','#b06c96'],['#ef7fa4','#d9778c'],['#62aed1','#c4825a']])await ok(db.from('categories').update({couleur:b}).eq('couleur',a));
  charger()}
 $('login').onsubmit=async e=>{e.preventDefault();await ok(db.auth.signInWithPassword({email:$('mail').value,password:$('mdp').value}));entrer()};
 $('sortir').onclick=async()=>{await db.auth.signOut();location.reload()};
@@ -150,6 +167,12 @@ function fiche(i){const n=i.numero,L=D.lectures.filter(x=>x.numero===n),max=Math
   note,el('p',{className:'ligne'},el('button',{className:'fort',textContent:'Noter',onclick:()=>note.value&&maj(db.from('points_a_revoir').insert({numero:n,texte:note.value}))}),el('button',{textContent:'Fermer',onclick:()=>{$('fiche').close();liste()}}))));
 if(!$('fiche').open)$('fiche').showModal()}
 $('fiche').onclose=()=>liste();$('q').oninput=$('fc').onchange=$('fe').onchange=liste;
-$('mes').onclick=()=>{vueItems=!vueItems;$('mes').textContent=vueItems?'Planning':'Mes items';$('mes').className=vueItems?'actif':'';for(const x of['avant','date','apres','ajd','vue','fixes','plus'])$(x).hidden=vueItems;$('it').hidden=!vueItems;if(vueItems){$('jr').hidden=$('sem').hidden=$('bilan').hidden=true;chargerItems()}else charger()};
+function aller(v){vueItems=v==='i';semaine=v==='s';mois=v==='m';document.querySelectorAll('#tabs button').forEach(x=>x.className=x.dataset.v===v?'actif':'');
+ for(const x of['avant','date','apres','ajd','fixes','plus'])$(x).hidden=vueItems;$('fixes').hidden=v!=='j';$('it').hidden=!vueItems;
+ if(vueItems){for(const x of['jr','sem','bilan','obs','mois'])$(x).hidden=true;chargerItems()}else charger();scrollTo(0,0)}
+document.querySelectorAll('#tabs button').forEach(x=>x.onclick=()=>aller(x.dataset.v));
+function photo(){try{const p=localStorage.getItem('photo');if(p){$('titre').style.setProperty('--photo',`url(${p})`);$('titre').className='photo'}}catch{}}
+$('photo').onchange=async()=>{const f=$('photo').files[0];if(!f)return;const i=await createImageBitmap(f),k=Math.min(1,1400/i.width),c=el('canvas',{width:i.width*k,height:i.height*k});c.getContext('2d').drawImage(i,0,0,c.width,c.height);try{localStorage.setItem('photo',c.toDataURL('image/jpeg',.8))}catch{return alert('Photo trop lourde.')}photo()};
+photo();
 db.auth.getSession().then(({data})=>data.session?entrer():$('login').hidden=false);
 </script></body></html>
