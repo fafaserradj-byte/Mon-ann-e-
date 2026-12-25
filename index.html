@@ -92,7 +92,7 @@ async function charger(){
  const hab=[['coran','Lecture du Coran'],['noms','Noms d’Allah'],['dhikr','Dhikr']];if(a.getDay()===5)hab.push(['don','Don du vendredi']);
  $('habitudes').replaceChildren(...hab.map(([code,nom])=>{const f=p.find(v=>v.code===code)?.statut==='faite';return el('button',{className:f?'faite':'',textContent:nom+(f?' ✓':''),onclick:async()=>{await ok(db.from('suivi_jour').upsert({jour,code,statut:f?'a_faire':'faite'},{onConflict:'user_id,jour,code'}));charger()}})}))}
 async function objectifsSemaine(lundi,moi){const[o,le,ic,sm]=await Promise.all([ok(db.from('objectifs').select('*').eq('periode',lundi)),ok(db.from('lectures').select('*').gte('faite_le',lundi).lt('faite_le',plusJ(lundi,7))),tout('item_colleges','numero,college'),tout('suivi_modules','numero,module,specialite')]);
- if(moi!==tour)return;const choix=el('select',{},...[...new Set(ic.map(x=>x.college))].sort().map(x=>new Option(x))),nb=el('input',{type:'number',min:1,placeholder:'Cours'});
+ if(moi!==tour)return;const choix=el('select',{},...[...new Set(ic.map(x=>x.college))].sort().sort((a,b)=>PRI.has(b)-PRI.has(a)).map(x=>new Option(x))),nb=el('input',{type:'number',min:1,placeholder:'Cours'});
  $('obs').replaceChildren(el('h2',{textContent:'Mes cours de la semaine'}),...o.map(g=>{const num=new Set(ic.filter(x=>x.college===g.titre).map(x=>x.numero)),fait=new Set(le.filter(x=>num.has(x.numero)).map(x=>x.numero)).size;
   return el('div',{},el('div',{className:'ligne'},el('span',{textContent:`${g.titre} : ${fait} vus sur ${g.cible}, reste ${Math.max(0,g.cible-fait)}`}),el('button',{textContent:'Retirer',onclick:async()=>{if(confirm('Retirer cet objectif ?')){await ok(db.from('objectifs').delete().eq('id',g.id));charger()}}})),el('progress',{max:g.cible,value:fait}))}),
   el('div',{className:'ligne'},choix,nb,el('button',{className:'fort',textContent:'Fixer l’objectif',onclick:async()=>{if(+nb.value>0){await ok(db.from('objectifs').insert({titre:choix.value,periode:lundi,cible:+nb.value}));charger()}}})))}
@@ -147,13 +147,13 @@ const el=(t,p,...c)=>{const e=Object.assign(document.createElement(t),p);e.appen
 async function tout(t,cles){let l=[],x;do{let q=db.from(t).select('*');for(const k of cles.split(','))q=q.order(k);x=await ok(q.range(l.length,l.length+499));l=l.concat(x)}while(x.length===500);return l}
 async function chargerItems(){++tour;const k={items:'numero',item_colleges:'numero,college',suivi_modules:'numero,module,specialite',lectures:'id',points_a_revoir:'id'};
  await Promise.all(Object.keys(k).map(async t=>D[t]=await tout(t,k[t])));
- const v=$('fc').value;$('fc').replaceChildren(new Option('Tous les collèges et modules',''),...[...new Set([...D.item_colleges.map(x=>x.college),...D.suivi_modules.map(x=>x.module)])].sort().map(x=>new Option(x)));$('fc').value=v;liste()}
+ const v=$('fc').value;$('fc').replaceChildren(new Option('Tous les collèges et modules',''),...[...new Set([...D.item_colleges.map(x=>x.college),...D.suivi_modules.map(x=>x.module)])].sort().sort((a,b)=>PRI.has(b)-PRI.has(a)).map(x=>new Option(x)));$('fc').value=v;liste()}
 const lus=n=>D.lectures.filter(x=>x.numero===n).length,revoir=n=>D.points_a_revoir.some(x=>x.numero===n&&!x.repris);
 function liste(){const c=$('fc').value,q=$('q').value.toLowerCase(),e=$('fe').value;
  const base=D.items.filter(i=>!c||D.item_colleges.some(x=>x.numero===i.numero&&x.college===c)||D.suivi_modules.some(x=>x.numero===i.numero&&x.module===c));
  $('titre').textContent=`Mes ${D.items.length} items`;
  $('stats').replaceChildren(...[['jamais lus',i=>!lus(i.numero)],['lus au moins 1 fois',i=>lus(i.numero)>0],['au moins 2 fois',i=>lus(i.numero)>1],['au moins 3 fois',i=>lus(i.numero)>2],['avec QCM',i=>i.qcm!=='jamais'],['à revoir',i=>revoir(i.numero)],['maîtrisés',i=>i.maitrise===3]].map(([nom,f])=>el('div',{},el('b',{textContent:base.filter(f).length}),nom+' sur '+base.length)));
- $('liste').replaceChildren(...base.filter(i=>(i.numero+' '+i.titre).toLowerCase().includes(q)&&(e!=='0'||!lus(i.numero))&&(e!=='r'||revoir(i.numero))&&(e!=='q'||i.qcm==='a_refaire')).map(i=>el('div',{className:'bloc fixe',onclick:()=>fiche(i)},el('div',{},el('b',{textContent:i.numero+'. '+i.titre}),el('small',{textContent:(i.qcm!=='jamais'?'QCM fait · ':'')+(i.maitrise===3?'Maîtrisé':'')+(revoir(i.numero)?' À revoir':'')}),el('span',{className:'pts',textContent:[1,2,3].map(n=>lus(i.numero)>=n?'●':'○').join('')})))))}
+ $('liste').replaceChildren(...base.sort((a,b)=>prio(D.item_colleges,b.numero)-prio(D.item_colleges,a.numero)||a.numero-b.numero).filter(i=>(i.numero+' '+i.titre).toLowerCase().includes(q)&&(e!=='0'||!lus(i.numero))&&(e!=='r'||revoir(i.numero))&&(e!=='q'||i.qcm==='a_refaire')).map(i=>el('div',{className:'bloc fixe',onclick:()=>fiche(i)},el('div',{},el('b',{textContent:(prio(D.item_colleges,i.numero)?'★ ':'')+i.numero+'. '+i.titre}),el('small',{textContent:(i.qcm!=='jamais'?'QCM fait · ':'')+(i.maitrise===3?'Maîtrisé':'')+(revoir(i.numero)?' À revoir':'')}),el('span',{className:'pts',textContent:[1,2,3].map(n=>lus(i.numero)>=n?'●':'○').join('')})))))}
 function fiche(i){const n=i.numero,L=D.lectures.filter(x=>x.numero===n),max=Math.max(3,...L.map(x=>x.rang)),box=(texte,coche,f)=>{const k=el('input',{type:'checkbox',checked:coche});k.onchange=()=>f(k.checked,k);return el('label',{},k,texte)};
  const maj=async q=>{await ok(q);await chargerItems();fiche(D.items.find(x=>x.numero===n))};
  const sel=(opts,val,f)=>{const x=el('select',{},...opts.map(([v,t])=>new Option(t,v)));x.value=val;x.onchange=()=>f(x.value);return x};
@@ -244,17 +244,17 @@ async function dessiner(){const auj=iso(new Date()),lu=plusJ(auj,-((new Date().g
  const score=d=>suivi.filter(x=>x.jour===d&&x.statut==='faite'&&!x.code.startsWith('r_')).length;
  let serie=0;for(let d=score(auj)?auj:plusJ(auj,-1);score(d);d=plusJ(d,-1))serie++;
  const sport=cats.find(c=>c.nom==='Sport')?.id,pri=['Fajr','Dhuhr','Asr','Maghrib','Isha'].filter(p=>suivi.some(x=>x.jour===auj&&x.code===p.toLowerCase()&&x.statut==='faite')).length;
- const cols=[...new Set(ic.map(x=>x.college))].sort().map(c=>{const n=ic.filter(x=>x.college===c).map(x=>x.numero);return[c,n.filter(x=>vus.has(x)).length,n.length]});
+ const cols=[...new Set(ic.map(x=>x.college))].sort().map(c=>{const n=ic.filter(x=>x.college===c).map(x=>x.numero);return[c,n.filter(x=>vus.has(x)).length,n.length]}).sort((a,b)=>PRI.has(b[0])-PRI.has(a[0]));
  const voir=n=>{aller('i');setTimeout(()=>{D.items.length&&D.lectures&&fiche(D.items.find(x=>x.numero===n))},1200)};
  const dernier=n=>lect.filter(x=>x.numero===n).map(x=>x.faite_le).sort().pop();
- const sug=[...rev.filter(x=>!x.repris).map(x=>[x.numero,'Point à revoir : '+x.texte]),...[...vus].filter(n=>dernier(n)<plusJ(auj,-30)).map(n=>[n,'Pas relu depuis plus de 30 jours'])].slice(0,4);
+ const sug=[...rev.filter(x=>!x.repris).map(x=>[x.numero,'Point à revoir : '+x.texte]),...[...vus].filter(n=>dernier(n)<plusJ(auj,-30)).map(n=>[n,'Pas relu depuis plus de 30 jours'])].sort((a,b)=>prio(ic,b[0])-prio(ic,a[0])).slice(0,4);
  const res=el('div',{}),q=el('input',{type:'search',placeholder:'Rechercher un item ou une activité…'});
  q.oninput=()=>{const m=q.value.toLowerCase();res.replaceChildren(...(m?[...items.filter(i=>(i.numero+' '+i.titre).toLowerCase().includes(m)).slice(0,5).map(i=>el('button',{textContent:i.numero+'. '+i.titre,onclick:()=>voir(i.numero)})),...ev.filter(v=>v.titre.toLowerCase().includes(m)).slice(0,5).map(v=>el('button',{textContent:v.titre+' · '+new Date(v.debut).toLocaleDateString('fr-FR'),onclick:()=>{jour=iso(new Date(v.debut));aller('j')}}))]:[]))};
  const suite=ev.filter(v=>v.fin&&new Date(v.fin)>new Date()).slice(0,4);
  home.replaceChildren(q,res,
   el('div',{className:'r'},ring('Aujourd’hui',faits(jr(auj)),jr(auj).length,'#D49A2A',()=>{jour=auj;aller('j')}),ring('Ma semaine',faits(tous),tous.length,'#7B5E4A',()=>aller('s')),ring('Items découverts',vus.size,items.length,'#A86A1F',()=>aller('i')),ring('Prières',pri,5,'#C89674',()=>{jour=auj;aller('j')})),
   el('div',{className:'r'},...[[jr(auj).length-faits(jr(auj)),'à faire aujourd’hui'],[serie,'jour(s) de régularité'],[faits(ev.filter(v=>v.categorie_id===sport&&sem.includes(iso(new Date(v.debut))))),'séance(s) de sport'],[rev.filter(x=>!x.repris).length,'point(s) à revoir']].map(([n,l])=>el('div',{className:'c'},el('div',{className:'num',textContent:n}),el('small',{textContent:l})))),
-  el('h2',{textContent:'Mes matières'}),el('div',{className:'car'},...cols.map(([c,a,b])=>el('button',{onclick:()=>{aller('i');setTimeout(()=>{$('fc').value=c;liste()},1200)}},el('b',{textContent:c}),el('div',{className:'num',textContent:pc(a,b)+'%'}),el('progress',{max:b,value:a}),el('small',{textContent:a+' sur '+b+' découverts'})))),
+  el('h2',{textContent:'Mes matières'}),choixMatieres(ic),el('div',{className:'car'},...cols.map(([c,a,b])=>el('button',{onclick:()=>{aller('i');setTimeout(()=>{$('fc').value=c;liste()},1200)}},el('b',{textContent:(PRI.has(c)?'★ ':'')+c}),el('div',{className:'num',textContent:pc(a,b)+'%'}),el('progress',{max:b,value:a}),el('small',{textContent:a+' sur '+b+' découverts'})))),
   el('div',{className:'r',style:'grid-template-columns:repeat(auto-fit,minmax(280px,1fr))'},
    carteC('Prévu et réalisé',el('div',{className:'week'},...sem.map(d=>{const l=jr(d),u=el('u');u.style.height=pc(faits(l),l.length)+'%';return el('button',{onclick:()=>{jour=d;aller('j')}},el('small',{textContent:'LMMJVSD'[sem.indexOf(d)]}),el('i',{},u),el('small',{textContent:faits(l)+'/'+l.length}))}))),
    carteC('Prochains rendez-vous',...(suite.length?suite.map(v=>el('p',{},el('b',{textContent:v.titre}),el('br'),el('small',{textContent:new Date(v.debut).toLocaleString('fr-FR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}))):[el('p',{textContent:'Ajoute tes horaires fixes depuis l’onglet Journée.'})])),
@@ -263,5 +263,18 @@ async function dessiner(){const auj=iso(new Date()),lu=plusJ(auj,-((new Date().g
 const charger1=charger;charger=async()=>{await charger1();if(accueil){$('jr').hidden=true;$('titre').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});await dessiner()}};
 const aller1=aller;aller=v=>{accueil=v==='a';home.hidden=!accueil;fab.hidden=v==='i'||v==='p';if(!accueil)return aller1(v);plusBox.hidden=true;vueItems=semaine=mois=false;jour=iso(new Date());for(const x of['sem','bilan','obs','mois','it','jr','avant','date','apres','ajd','fixes','plus'])$(x).hidden=true;document.querySelectorAll('#tabs button').forEach(x=>x.className=x.dataset.v==='a'?'actif':'');charger()};
 const entrer0=entrer;entrer=async()=>{await entrer0();aller('a')};
+</script>
+<script>
+let PRI=new Set(),lignesM=[],ouvert=false;
+const TRI=()=>{const a=iso(new Date());return a<='2027-02-16'?'Trimestre déc. – 16 févr.':a<='2027-05-03'?'Trimestre févr. – 3 mai':'Après le 3 mai'};
+const prio=(ic,n)=>+ic.some(x=>x.numero===n&&PRI.has(x.college));
+async function lireMatieres(){lignesM=await ok(db.from('matieres').select('*').eq('trimestre',TRI()));PRI=new Set(lignesM.map(x=>x.nom))}
+function choixMatieres(ic){const noms=[...new Set(ic.map(x=>x.college))].sort(),prevu=noms.filter(n=>/n[ée]phro|h[ée]mato|rhumato|endocrino|g[ée]riatr/i.test(n));
+ const maj=async q=>{await ok(q);await lireMatieres();dessiner()};
+ const d=el('details',{className:'k',open:ouvert},el('summary',{},el('h2',{textContent:`Choisir mes matières (${PRI.size}) · ${TRI()}`})),
+  ...noms.map(n=>el('button',{className:PRI.has(n)?'on':'',textContent:(PRI.has(n)?'★ ':'')+n,onclick:()=>maj(PRI.has(n)?db.from('matieres').delete().eq('trimestre',TRI()).eq('nom',n):db.from('matieres').insert({trimestre:TRI(),nom:n}))})));
+ if(!PRI.size&&prevu.length&&TRI().includes('16'))d.append(el('button',{className:'fort',textContent:'Prendre celles de ce trimestre',onclick:()=>maj(db.from('matieres').insert(prevu.map(nom=>({trimestre:TRI(),nom}))))}));
+ d.ontoggle=()=>ouvert=d.open;return d}
+const entrer2=entrer;entrer=async()=>{await lireMatieres();await entrer2()};
 </script>
 </body></html>
