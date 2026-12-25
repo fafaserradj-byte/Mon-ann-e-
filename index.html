@@ -2,11 +2,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mon année">
 <link rel="apple-touch-icon" href="icone.png"><title>Mon année</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--fond:#f7f2e7;--carte:#fffdf8;--encre:#4a3f35;--doux:#8d7d6b;--trait:#ebe2d1;--jaune:#f2dc94}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--fond);color:var(--encre);font:16px/1.5 Figtree,-apple-system,sans-serif;padding:env(safe-area-inset-top) 20px 48px}
-main{max-width:1040px;margin:auto}h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500}h1{font-size:2.3rem;line-height:1.15;margin:28px 0 18px}h1::first-letter{text-transform:uppercase}h2{font-size:1.3rem;margin:0 0 10px}h2 span{font:400 .9rem Figtree,sans-serif;color:var(--doux)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--fond);color:var(--encre);font:16px/1.5 "Plus Jakarta Sans",-apple-system,sans-serif;padding:env(safe-area-inset-top) 20px 48px}
+main{max-width:1040px;margin:auto}h1,h2{font-family:Outfit,sans-serif;font-weight:600}h1{font-size:2.3rem;line-height:1.15;margin:28px 0 18px}h1::first-letter{text-transform:uppercase}h2{font-size:1.3rem;margin:0 0 10px}h2 span{font:400 .9rem "Plus Jakarta Sans",sans-serif;color:var(--doux)}
 button,input,select{font:inherit;color:inherit;border:1px solid var(--trait);border-radius:14px;background:var(--carte);padding:9px 15px;min-height:44px}
 button{border-radius:99px;cursor:pointer}button.fort{background:var(--jaune);border-color:var(--jaune);font-weight:600}
 nav,.ligne{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#sortir{margin-left:auto;background:none;border:0;color:var(--doux)}
@@ -21,12 +21,20 @@ progress{appearance:none;width:100%;height:8px;border:0;border-radius:9px;overfl
 #objectifs{margin-bottom:24px}#prieres{margin-bottom:8px}#prieres button{flex:1;min-width:90px}#prieres .faite{background:var(--jaune)}#prieres .non_concernee{background:repeating-linear-gradient(45deg,var(--trait) 0 4px,var(--carte) 4px 9px)}small{color:var(--doux)}
 .semaine{display:grid;gap:10px;margin-top:14px}.semaine>div{background:var(--carte);border-radius:20px;padding:8px}.semaine button{width:100%}@media(min-width:900px){main{max-width:1300px}.semaine{grid-template-columns:repeat(7,minmax(0,1fr))}.semaine .bloc{gap:4px;padding:8px;font-size:.84rem;overflow-wrap:anywhere;border-radius:12px}}
 dialog{border:0;border-radius:26px;padding:22px;background:var(--fond);color:var(--encre);width:min(440px,92vw)}dialog::backdrop{background:#4a3f3566}dialog input,dialog select{width:100%;margin:4px 0}
+body{background:linear-gradient(160deg,#fff1e2,#fbf4e4 35%,#f1ecfb) fixed}
+h1{background:linear-gradient(100deg,#f9c9b6,#f7dd92 50%,#cfe3c4);border-radius:28px;padding:22px 26px;letter-spacing:-.02em}
+button.fort{background:linear-gradient(100deg,#f7b7a3,#f5d37c);border:0}button.actif{background:#d9cdf3;border-color:#d9cdf3;font-weight:600}
+.cols section:first-child{background:#fffaf4;border-top:8px solid #f4bba7}.cols section+section{background:#f7f3ff;border-top:8px solid #c3b3ea}
+.semaine>div:nth-child(odd){background:#fff0e8}.semaine>div:nth-child(even){background:#eef6ea}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}#stats div{border-radius:20px;padding:14px;background:#fde3d8}#stats div:nth-child(4n+2){background:#fbedb9}#stats div:nth-child(4n+3){background:#dcecd3}#stats div:nth-child(4n){background:#e5dcf8}#stats b{display:block;font:600 1.8rem Outfit,sans-serif}
+#liste .bloc{cursor:pointer;--c:#b9a6e8}#liste .bloc:nth-child(3n+1){--c:#f2a58c}#liste .bloc:nth-child(3n+2){--c:#e8c24f}
+#fiche label{display:flex;gap:10px;align-items:center;margin:6px 0}#fiche label input[type=date],#fiche select{width:auto}
 [hidden]{display:none!important}
 </style></head><body><main>
 <form id="login" hidden><h1>Mon année</h1><p><input id="mail" type="email" placeholder="E-mail" required autocomplete="username"></p><p><input id="mdp" type="password" placeholder="Mot de passe" required autocomplete="current-password"></p><button class="fort">Me connecter</button></form>
 <div id="app" hidden><h1 id="titre"></h1>
-<nav><button id="avant" aria-label="Jour précédent">‹</button><input id="date" type="date"><button id="apres" aria-label="Jour suivant">›</button><button id="ajd">Aujourd’hui</button><button id="vue">Semaine</button><button id="fixes">Mes horaires fixes</button><button id="plus" class="fort">Ajouter</button><button id="sortir">Déconnexion</button></nav>
-<p id="bilan" hidden></p><div id="sem" class="semaine" hidden></div><div id="jr" class="cols"><section><h2>Planning</h2><div id="planning"></div></section>
+<nav><button id="mes">Mes items</button><button id="avant" aria-label="Jour précédent">‹</button><input id="date" type="date"><button id="apres" aria-label="Jour suivant">›</button><button id="ajd">Aujourd’hui</button><button id="vue">Semaine</button><button id="fixes">Mes horaires fixes</button><button id="plus" class="fort">Ajouter</button><button id="sortir">Déconnexion</button></nav>
+<div id="it" hidden><div id="stats"></div><div class="ligne"><input id="q" placeholder="Numéro ou titre"><select id="fc"></select><select id="fe"><option value="">Tous les états</option><option value="0">Jamais lus</option><option value="r">À revoir</option><option value="q">QCM à refaire</option></select></div><div id="liste"></div></div><dialog id="fiche"></dialog><p id="bilan" hidden></p><div id="sem" class="semaine" hidden></div><div id="jr" class="cols"><section><h2>Planning</h2><div id="planning"></div></section>
 <section><h2>Objectifs <span id="pct"></span></h2><progress id="barre" max="100" value="0"></progress><div id="objectifs"></div>
 <h2>Prières <span id="nb"></span></h2><progress id="barre2" max="5" value="0"></progress><div id="prieres" class="ligne"></div><small>Touche une prière : à faire, faite, pas concernée.</small></section></div></div>
 <dialog id="dlg"><form id="f" method="dialog"><input id="t" placeholder="Titre" required>
@@ -108,10 +116,40 @@ $('vue').onclick=()=>{semaine=!semaine;charger()};
 $('avant').onclick=()=>bouger(-1);$('apres').onclick=()=>bouger(1);$('ajd').onclick=()=>{jour=iso(new Date());charger()};
 $('date').onchange=()=>{if($('date').value){jour=$('date').value;charger()}};
 async function entrer(){$('login').hidden=true;$('app').hidden=false;
- if(!(await ok(db.from('categories').select('id').limit(1))).length)await ok(db.from('categories').insert([['Médecine','#d9b44a'],['Stage','#9b8069'],['Arabe','#8a9a6b'],['Religion','#b58f9c'],['Sport','#c98a62'],['Personnel','#8fa3ad']].map(([nom,couleur])=>({nom,couleur}))));
+ if(!(await ok(db.from('categories').select('id').limit(1))).length)await ok(db.from('categories').insert([['Médecine','#f0b429'],['Stage','#ee8a6b'],['Arabe','#6fb38a'],['Religion','#a78bda'],['Sport','#ef7fa4'],['Personnel','#62aed1']].map(([nom,couleur])=>({nom,couleur}))));
+ for(const[a,b]of[['#d9b44a','#f0b429'],['#9b8069','#ee8a6b'],['#8a9a6b','#6fb38a'],['#b58f9c','#a78bda'],['#c98a62','#ef7fa4'],['#8fa3ad','#62aed1']])await ok(db.from('categories').update({couleur:b}).eq('couleur',a));
  charger()}
 $('login').onsubmit=async e=>{e.preventDefault();await ok(db.auth.signInWithPassword({email:$('mail').value,password:$('mdp').value}));entrer()};
 $('sortir').onclick=async()=>{await db.auth.signOut();location.reload()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('app').hidden)charger()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('app').hidden&&!$('fiche').open)vueItems?chargerItems():charger()});
+let vueItems=false,D={items:[],item_colleges:[],suivi_modules:[],lectures:[],points_a_revoir:[]};
+const el=(t,p,...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+async function tout(t,cles){let l=[],x;do{let q=db.from(t).select('*');for(const k of cles.split(','))q=q.order(k);x=await ok(q.range(l.length,l.length+499));l=l.concat(x)}while(x.length===500);return l}
+async function chargerItems(){++tour;const k={items:'numero',item_colleges:'numero,college',suivi_modules:'numero,module,specialite',lectures:'id',points_a_revoir:'id'};
+ await Promise.all(Object.keys(k).map(async t=>D[t]=await tout(t,k[t])));
+ const v=$('fc').value;$('fc').replaceChildren(new Option('Tous les collèges et modules',''),...[...new Set([...D.item_colleges.map(x=>x.college),...D.suivi_modules.map(x=>x.module)])].sort().map(x=>new Option(x)));$('fc').value=v;liste()}
+const lus=n=>D.lectures.filter(x=>x.numero===n).length,revoir=n=>D.points_a_revoir.some(x=>x.numero===n&&!x.repris);
+function liste(){const c=$('fc').value,q=$('q').value.toLowerCase(),e=$('fe').value;
+ const base=D.items.filter(i=>!c||D.item_colleges.some(x=>x.numero===i.numero&&x.college===c)||D.suivi_modules.some(x=>x.numero===i.numero&&x.module===c));
+ $('titre').textContent=`Mes ${D.items.length} items`;
+ $('stats').replaceChildren(...[['jamais lus',i=>!lus(i.numero)],['lus au moins 1 fois',i=>lus(i.numero)>0],['au moins 2 fois',i=>lus(i.numero)>1],['au moins 3 fois',i=>lus(i.numero)>2],['avec QCM',i=>i.qcm!=='jamais'],['à revoir',i=>revoir(i.numero)],['maîtrisés',i=>i.maitrise===3]].map(([nom,f])=>el('div',{},el('b',{textContent:base.filter(f).length}),nom+' sur '+base.length)));
+ $('liste').replaceChildren(...base.filter(i=>(i.numero+' '+i.titre).toLowerCase().includes(q)&&(e!=='0'||!lus(i.numero))&&(e!=='r'||revoir(i.numero))&&(e!=='q'||i.qcm==='a_refaire')).map(i=>el('div',{className:'bloc fixe',onclick:()=>fiche(i)},el('div',{},el('b',{textContent:i.numero+'. '+i.titre}),el('small',{textContent:lus(i.numero)+' lecture(s)'+(i.qcm!=='jamais'?', QCM':'')+(revoir(i.numero)?', à revoir':'')})))))}
+function fiche(i){const n=i.numero,L=D.lectures.filter(x=>x.numero===n),max=Math.max(3,...L.map(x=>x.rang)),box=(texte,coche,f)=>{const k=el('input',{type:'checkbox',checked:coche});k.onchange=()=>f(k.checked,k);return el('label',{},k,texte)};
+ const maj=async q=>{await ok(q);await chargerItems();fiche(D.items.find(x=>x.numero===n))};
+ const sel=(opts,val,f)=>{const x=el('select',{},...opts.map(([v,t])=>new Option(t,v)));x.value=val;x.onchange=()=>f(x.value);return x};
+ const lect=Array.from({length:max},(_,j)=>{const rang=j+1,l=L.find(x=>x.rang===rang),lab=box('Lecture '+rang,!!l,(on,k)=>{if(on)maj(db.from('lectures').insert({numero:n,rang,faite_le:iso(new Date())}));else if(confirm('Effacer cette lecture et sa date ?'))maj(db.from('lectures').delete().eq('id',l.id));else k.checked=true});
+  if(l)lab.append(el('input',{type:'date',value:l.faite_le,onchange:e=>e.target.value&&maj(db.from('lectures').update({faite_le:e.target.value}).eq('id',l.id))}));return lab});
+ const col=D.item_colleges.filter(x=>x.numero===n).map(x=>box(x.college,x.coche,on=>maj(db.from('item_colleges').update({coche:on}).eq('numero',n).eq('college',x.college))));
+ const mod=D.suivi_modules.filter(x=>x.numero===n).flatMap(x=>[['college_lisa','Collège/LiSA'],['hypocampus','Hypocampus'],['uness','UNESS']].map(([k,t])=>box(`${t} (${x.module}, ${x.specialite})`,x[k],on=>maj(db.from('suivi_modules').update({[k]:on}).eq('numero',n).eq('module',x.module).eq('specialite',x.specialite)))));
+ const note=el('input',{placeholder:'Point mal compris'});
+ $('fiche').replaceChildren(el('div',{},el('h2',{textContent:n+'. '+i.titre}),...lect,el('button',{textContent:'Ajouter une lecture',onclick:()=>maj(db.from('lectures').insert({numero:n,rang:max+1}))}),
+  el('label',{},'QCM',sel([['jamais','Jamais fait'],['fait','Fait'],['a_refaire','À refaire']],i.qcm,v=>maj(db.from('items').update({qcm:v}).eq('numero',n)))),
+  el('label',{},'Maîtrise',sel([['','Non renseignée'],['0','Pas acquise'],['1','Fragile'],['2','Correcte'],['3','Maîtrisé']],i.maitrise??'',v=>maj(db.from('items').update({maitrise:v===''?null:+v}).eq('numero',n)))),
+  el('h2',{textContent:'Collèges et ressources'}),...col,...mod,el('h2',{textContent:'À revoir +'}),
+  ...D.points_a_revoir.filter(x=>x.numero===n).map(x=>box(x.texte+' (retravaillé)',x.repris,on=>maj(db.from('points_a_revoir').update({repris:on}).eq('id',x.id)))),
+  note,el('p',{className:'ligne'},el('button',{className:'fort',textContent:'Noter',onclick:()=>note.value&&maj(db.from('points_a_revoir').insert({numero:n,texte:note.value}))}),el('button',{textContent:'Fermer',onclick:()=>{$('fiche').close();liste()}}))));
+if(!$('fiche').open)$('fiche').showModal()}
+$('fiche').onclose=()=>liste();$('q').oninput=$('fc').onchange=$('fe').onchange=liste;
+$('mes').onclick=()=>{vueItems=!vueItems;$('mes').textContent=vueItems?'Planning':'Mes items';$('mes').className=vueItems?'actif':'';for(const x of['avant','date','apres','ajd','vue','fixes','plus'])$(x).hidden=vueItems;$('it').hidden=!vueItems;if(vueItems){$('jr').hidden=$('sem').hidden=$('bilan').hidden=true;chargerItems()}else charger()};
 db.auth.getSession().then(({data})=>data.session?entrer():$('login').hidden=false);
 </script></body></html>
